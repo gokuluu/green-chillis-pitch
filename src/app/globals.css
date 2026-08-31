@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/roboto/900.css";
+@import "@fontsource/roboto/400-italic.css";
+@import "@fontsource/roboto/700-italic.css";
+
+:root {
+  /* Light cream base + white cards, per Green Chillis site reference */
+  --gc-bg: #f3f7ef;
+  --gc-surface: #ffffff;
+  --gc-surface-raised: #eef4ea;
+  --gc-line: #dbe6d8;
+  --gc-line-soft: #e6efe3;
+
+  /* Text */
+  --gc-fg: #17301f;
+  --gc-fg-muted: #6e7191;
+  --gc-fg-faint: #93a08f;
+
+  /* Dark green — brand / section backgrounds */
+  --gc-green: #1e5631;
+  --gc-green-deep: #123a20;
+  --gc-green-bright: #2f8a4c;
+
+  /* Orange — primary accent / CTA, matches "START YOUR MARKET ENTRY" pill */
+  --gc-gold: #c8763b;
+  --gc-gold-soft: #db8f56;
+  --gc-gold-deep: #a5602c;
+
+  /* Text placed on dark green backgrounds */
+  --gc-on-dark: #f3f7ef;
+  --gc-on-dark-muted: #c3d6c8;
+
+  --gc-radius: 20px;
+}
+
+@theme inline {
+  --color-bg: var(--gc-bg);
+  --color-surface: var(--gc-surface);
+  --color-surface-raised: var(--gc-surface-raised);
+  --color-line: var(--gc-line);
+  --color-line-soft: var(--gc-line-soft);
+  --color-fg: var(--gc-fg);
+  --color-fg-muted: var(--gc-fg-muted);
+  --color-fg-faint: var(--gc-fg-faint);
+  --color-green: var(--gc-green);
+  --color-green-deep: var(--gc-green-deep);
+  --color-green-bright: var(--gc-green-bright);
+  --color-gold: var(--gc-gold);
+  --color-gold-soft: var(--gc-gold-soft);
+  --color-gold-deep: var(--gc-gold-deep);
+  --color-on-dark: var(--gc-on-dark);
+  --color-on-dark-muted: var(--gc-on-dark-muted);
+
+  --font-display: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--gc-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--gc-bg);
+  color: var(--gc-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--gc-gold);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--gc-gold);
+  outline-offset: 3px;
+}
+
+.gc-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gc-gold-deep);
+}
+
+.gc-eyebrow.on-dark {
+  color: var(--gc-gold-soft);
+}
+
+.gc-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gc-line), transparent);
+}
+
+/* Dark-green scene wrapper — used for alternating sections per the brand reference */
+.gc-dark {
+  background: var(--gc-green);
+  color: var(--gc-on-dark);
+}
+.gc-dark .gc-eyebrow {
+  color: var(--gc-gold-soft);
+}
